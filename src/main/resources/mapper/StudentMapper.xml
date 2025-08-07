@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.kimsang.mybatispractice.mapper.StudentMapper">
+    <resultMap id="StudentResult" type="Student">
+        <id property="id" column="id"/>
+        <result property="name" column="name"/>
+        <result property="email" column="email"/>
+        <result property="phone" column="phone"/>
+    </resultMap>
+
+    <select id="findAllStudents" resultMap="StudentResult">
+        SELECT *
+        FROM students
+    </select>
+
+    <!--    <select id="findStudentById" parameterType="int">-->
+    <!--        SELECT *-->
+    <!--        FROM students-->
+    <!--        WHERE id = #{id}-->
+    <!--    </select>-->
+
+    <insert id="insertStudent" parameterType="Student">
+        INSERT INTO students(name, email, address_id, phone)
+        VALUES (#{name}, #{email}, #{address.id}, #{phone})
+    </insert>
+
+
+    <!--        manual select-->
+    <resultMap type="Student" id="StudentWithAddressNestedResultMap" extends="StudentResult">
+        <association property="address" javaType="Address">
+            <id property="id" column="id"/>
+            <result property="street" column="street"/>
+            <result property="city" column="city"/>
+            <result property="state" column="state"/>
+            <result property="zipCode" column="zip_code"/>
+            <result property="country" column="country"/>
+        </association>
+    </resultMap>
+
+    <select id="selectStudentWithAddress" parameterType="int" resultMap="StudentWithAddressNestedResultMap">
+        SELECT s.id,
+               name,
+               email,
+               phone,
+               a.id,
+               street,
+               city,
+               state,
+               zip_code,
+               country
+        FROM students s
+                 LEFT OUTER JOIN addresses a
+                                 ON s.address_id = a.id
+    </select>
+
+    <!--    auto populate (nested select)-->
+    <resultMap id="StudentWithAddressNestedSelect" type="Student" extends="StudentResult">
+        <association property="address" column="address_id"
+                     select="com.kimsang.mybatispractice.mapper.AddressMapper.findAddressById"/>
+    </resultMap>
+</mapper>

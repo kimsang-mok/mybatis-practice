@@ -1,0 +1,17 @@
+spring.application.name: mybatis-practice
+spring:
+  datasource:
+    username: admin
+    password: admin
+    url: jdbc:postgresql://localhost:5432/apd
+    driver-class-name: org.postgresql.Driver
+
+
+logging:
+  level:
+    org.springframework.web: DEBUG
+    com.kimsang.mybatispractice.mapper: DEBUG
+
+
+mybatis:
+  mapper-locations: classpath:/

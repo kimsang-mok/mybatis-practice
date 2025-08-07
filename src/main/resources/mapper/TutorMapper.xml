@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.kimsang.mybatispractice.mapper.TutorMapper">
+    <resultMap type="Tutor" id="TutorResult">
+        <id column="tutor_id" property="id"/>
+        <result column="name" property="name"/>
+        <result column="email" property="email"/>
+    </resultMap>
+
+    <resultMap type="Tutor" id="TutorWithCoursesNestedResult" extends="TutorResult">
+        <association property="address" resultMap="com.kimsang.mybatispractice.mapper.AddressMapper.AddressResult"/>
+        <collection property="courses"
+                    resultMap="com.kimsang.mybatispractice.mapper.CourseMapper.CourseResult"/>
+    </resultMap>
+
+    <select id="findTutorById" parameterType="int" resultMap="TutorWithCoursesNestedResult">
+        SELECT
+        <include refid="TutorColumns"/>,
+        <include refid="AddressColumns"/>,
+        <include refid="CourseColumns"/>
+        <include refid="FromTutorWithAddress"/>
+        LEFT OUTER JOIN courses c on t.id = c.tutor_id
+        WHERE t.id = #{tutorId} AND c.id = 2
+    </select>
+
+    <resultMap type="Tutor" id="TutorWithCoursesNestedSelect" extends="TutorResult">
+        <association property="address" resultMap="com.kimsang.mybatispractice.mapper.AddressMapper.AddressResult"/>
+        <collection property="courses" column="id"
+                    select="com.kimsang.mybatispractice.mapper.CourseMapper.findCoursesByTutorId"/>
+    </resultMap>
+
+    <select id="findTutorWithCourses" resultMap="TutorWithCoursesNestedSelect">
+        SELECT
+        <include refid="TutorColumns"/>,
+        <include refid="AddressColumns"/>
+        <include refid="FromTutorWithAddress"/>
+        WHERE t.id = #{tutorId}
+    </select>
+
+    <!-- @formatter:off -->
+    <sql id="TutorColumns">
+        t.id, t.name, email
+    </sql>
+    <sql id="AddressColumns">
+        a.id, street, city, state, zip_code, country
+    </sql>
+    <sql id="CourseColumns">
+        c.id, c.name, description, start_date, end_date
+    </sql>
+    <sql id="FromTutorWithAddress">
+        FROM tutors t
+        LEFT OUTER JOIN addresses a ON t.address_id = a.id
+    </sql>
+    <!-- @formatter:on -->
+</mapper>
