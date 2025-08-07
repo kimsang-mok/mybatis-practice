@@ -5,7 +5,7 @@
 
 <mapper namespace="com.kimsang.mybatispractice.mapper.TutorMapper">
     <resultMap type="Tutor" id="TutorResult">
-        <id column="tutor_id" property="id"/>
+        <id column="tutor_id" property="tutorId"/>
         <result column="name" property="name"/>
         <result column="email" property="email"/>
     </resultMap>
@@ -22,13 +22,13 @@
         <include refid="AddressColumns"/>,
         <include refid="CourseColumns"/>
         <include refid="FromTutorWithAddress"/>
-        LEFT OUTER JOIN courses c on t.id = c.tutor_id
-        WHERE t.id = #{tutorId} AND c.id = 2
+        LEFT OUTER JOIN courses c on t.tutor_id = c.tutor_id
+        WHERE t.tutor_id = #{tutorId}
     </select>
 
     <resultMap type="Tutor" id="TutorWithCoursesNestedSelect" extends="TutorResult">
         <association property="address" resultMap="com.kimsang.mybatispractice.mapper.AddressMapper.AddressResult"/>
-        <collection property="courses" column="id"
+        <collection property="courses" column="course_id"
                     select="com.kimsang.mybatispractice.mapper.CourseMapper.findCoursesByTutorId"/>
     </resultMap>
 
@@ -37,22 +37,22 @@
         <include refid="TutorColumns"/>,
         <include refid="AddressColumns"/>
         <include refid="FromTutorWithAddress"/>
-        WHERE t.id = #{tutorId}
+        WHERE t.tutor_id = #{tutorId}
     </select>
 
     <!-- @formatter:off -->
     <sql id="TutorColumns">
-        t.id, t.name, email
+        t.tutor_id, t.name, email
     </sql>
     <sql id="AddressColumns">
-        a.id, street, city, state, zip_code, country
+        a.address_id, street, city, state, zip_code, country
     </sql>
     <sql id="CourseColumns">
-        c.id, c.name, description, start_date, end_date
+        c.course_id, c.name, description, start_date, end_date
     </sql>
     <sql id="FromTutorWithAddress">
         FROM tutors t
-        LEFT OUTER JOIN addresses a ON t.address_id = a.id
+        LEFT OUTER JOIN addresses a ON t.address_id = a.address_id
     </sql>
     <!-- @formatter:on -->
 </mapper>

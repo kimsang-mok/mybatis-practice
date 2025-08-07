@@ -12,7 +12,7 @@ import java.util.Date;
 @AllArgsConstructor
 @Builder
 public class Course {
-  private Integer id;
+  private Integer courseId;
   private String name;
   private String description;
   private Date startDate;

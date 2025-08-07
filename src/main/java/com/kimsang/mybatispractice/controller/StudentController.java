@@ -4,6 +4,7 @@ import com.kimsang.mybatispractice.domain.Address;
 import com.kimsang.mybatispractice.domain.PhoneNumber;
 import com.kimsang.mybatispractice.domain.Student;
 import com.kimsang.mybatispractice.dto.CreateUserRequestDto;
+import com.kimsang.mybatispractice.dto.UpdateStudentRequestDto;
 import com.kimsang.mybatispractice.mapper.StudentMapper;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;
@@ -27,7 +28,7 @@ public class StudentController {
     var student = new Student();
     student.setName(dto.getName());
     student.setEmail(dto.getEmail());
-    student.setAddress(Address.builder().id(dto.getAddressId()).build());
+    student.setAddress(Address.builder().addressId(dto.getAddressId()).build());
     student.setPhone(
         new PhoneNumber(dto.getCountryCode(), dto.getStateCode(), dto.getNumber())
     );
@@ -43,5 +44,21 @@ public class StudentController {
   @GetMapping("/{studentId}/address")
   public Optional<Student> selectStudentAddressById(@PathVariable("studentId") Integer studentId) {
     return studentMapper.selectStudentWithAddress(studentId);
+  }
+
+  @PatchMapping("/{studentId}")
+  public void updateStudent(
+      @PathVariable("studentId") Integer studentId,
+      @RequestBody UpdateStudentRequestDto requestDto
+  ) {
+    var student =
+        Student
+            .builder()
+            .studentId(studentId)
+            .name(requestDto.getName())
+            .email(requestDto.getEmail())
+            .build();
+
+    studentMapper.updateStudent(student);
   }
 }

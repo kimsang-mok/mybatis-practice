@@ -14,9 +14,11 @@ public interface StudentMapper {
 
   @ResultMap("StudentWithAddressNestedSelect")
   @Select("""
-        SELECT * FROM students WHERE id = #{id} 
+        SELECT * FROM students WHERE student_id = #{id} 
       """)
   Optional<Student> findStudentById(int id);
 
   Optional<Student> selectStudentWithAddress(int id);
+
+  void updateStudent(Student student);
 }

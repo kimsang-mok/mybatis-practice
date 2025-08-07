@@ -10,7 +10,7 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 @Builder
 public class Student {
-  private Integer id;
+  private Integer studentId;
   private String name;
   private String email;
 

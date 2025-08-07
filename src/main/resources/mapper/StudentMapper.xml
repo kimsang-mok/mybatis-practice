@@ -5,7 +5,7 @@
 
 <mapper namespace="com.kimsang.mybatispractice.mapper.StudentMapper">
     <resultMap id="StudentResult" type="Student">
-        <id property="id" column="id"/>
+        <id property="studentId" column="student_id"/>
         <result property="name" column="name"/>
         <result property="email" column="email"/>
         <result property="phone" column="phone"/>
@@ -24,14 +24,14 @@
 
     <insert id="insertStudent" parameterType="Student">
         INSERT INTO students(name, email, address_id, phone)
-        VALUES (#{name}, #{email}, #{address.id}, #{phone})
+        VALUES (#{name}, #{email}, #{address.addressId}, #{phone})
     </insert>
 
 
     <!--        manual select-->
     <resultMap type="Student" id="StudentWithAddressNestedResultMap" extends="StudentResult">
         <association property="address" javaType="Address">
-            <id property="id" column="id"/>
+            <id property="addressId" column="address_id"/>
             <result property="street" column="street"/>
             <result property="city" column="city"/>
             <result property="state" column="state"/>
@@ -41,11 +41,11 @@
     </resultMap>
 
     <select id="selectStudentWithAddress" parameterType="int" resultMap="StudentWithAddressNestedResultMap">
-        SELECT s.id,
+        SELECT s.student_id,
                name,
                email,
                phone,
-               a.id,
+               a.address_id,
                street,
                city,
                state,
@@ -53,7 +53,7 @@
                country
         FROM students s
                  LEFT OUTER JOIN addresses a
-                                 ON s.address_id = a.id
+                                 ON s.address_id = a.address_id
     </select>
 
     <!--    auto populate (nested select)-->
@@ -61,4 +61,13 @@
         <association property="address" column="address_id"
                      select="com.kimsang.mybatispractice.mapper.AddressMapper.findAddressById"/>
     </resultMap>
+
+    <update id="updateStudent" parameterType="Student">
+        UPDATE students
+        <set>
+            <if test="name != null">name=#{name},</if>
+            <if test="email != null">email=#{email},</if>
+        </set>
+        WHERE student_id =#{studentId}
+    </update>
 </mapper>

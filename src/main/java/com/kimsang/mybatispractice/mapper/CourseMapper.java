@@ -12,4 +12,6 @@ public interface CourseMapper {
   List<Course> searchCourses(Map<String, Object> map);
 
   List<Course> searchCoursesByTutors(Map<String, Object> map);
+
+  void insertCourses(List<Course> courses);
 }

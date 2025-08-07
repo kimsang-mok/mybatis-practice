@@ -12,7 +12,7 @@ import java.util.List;
 @AllArgsConstructor
 @Builder
 public class Tutor {
-  private Integer id;
+  private Integer tutorId;
   private String name;
   private String email;
   private Address address;

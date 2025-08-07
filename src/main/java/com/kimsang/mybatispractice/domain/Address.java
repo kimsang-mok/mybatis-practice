@@ -10,7 +10,7 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 @Builder
 public class Address {
-  private Integer id;
+  private Integer addressId;
   private String street;
   private String city;
   private String state;

@@ -5,7 +5,7 @@
 
 <mapper namespace="com.kimsang.mybatispractice.mapper.AddressMapper">
     <resultMap id="AddressResult" type="Address">
-        <id property="id" column="id"/>
+        <id property="addressId" column="address_id"/>
         <result property="street" column="street"/>
         <result property="city" column="city"/>
         <result property="state" column="state"/>
@@ -16,6 +16,6 @@
     <select id="findAddressById" parameterType="int" resultMap="AddressResult">
         SELECT *
         FROM addresses
-        WHERE id = #{id}
+        WHERE address_id = #{id}
     </select>
 </mapper>
