@@ -5,9 +5,11 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.kimsang.mybatispractice.domain.Course;
 import com.kimsang.mybatispractice.domain.Tutor;
 import com.kimsang.mybatispractice.dto.BulkCreateCoursesRequestDto;
+import com.kimsang.mybatispractice.dto.PaginationResponseDto;
 import com.kimsang.mybatispractice.dto.SearchCoursesByTutorsRequestDto;
 import com.kimsang.mybatispractice.dto.SearchCoursesRequestDto;
 import com.kimsang.mybatispractice.mapper.CourseMapper;
+import com.kimsang.mybatispractice.util.PaginationUtil;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.web.bind.annotation.*;
@@ -53,12 +55,16 @@ public class CourseController {
   }
 
   @GetMapping("/by-tutors")
-  public List<Course> searchCoursesByTutor(@ModelAttribute SearchCoursesByTutorsRequestDto params) {
+  public PaginationResponseDto<Course> searchCoursesByTutor(@ModelAttribute SearchCoursesByTutorsRequestDto params) {
     Map<String, Object> paramMap = objectMapper.convertValue(params, new TypeReference<>() {
     });
 
+
     log.info("tutorIds: {}", params.getTutorIds());
 
-    return courseMapper.searchCoursesByTutors(paramMap);
+    var courses = courseMapper.searchCoursesByTutors(paramMap);
+    var total = courseMapper.searchCoursesByTutorsCount(paramMap);
+
+    return PaginationUtil.toPaginatedResponse(courses, total, params.getSize(), params.getPage());
   }
 }

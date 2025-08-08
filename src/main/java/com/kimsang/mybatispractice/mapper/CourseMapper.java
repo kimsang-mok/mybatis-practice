@@ -7,11 +7,11 @@ import java.util.Map;
 
 public interface CourseMapper {
 
-  List<Course> findCoursesByTutorId(int id);
-
   List<Course> searchCourses(Map<String, Object> map);
 
   List<Course> searchCoursesByTutors(Map<String, Object> map);
+
+  Long searchCoursesByTutorsCount(Map<String, Object> map);
 
   void insertCourses(List<Course> courses);
 }

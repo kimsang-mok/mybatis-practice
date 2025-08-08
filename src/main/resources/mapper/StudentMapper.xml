@@ -62,11 +62,11 @@
                      select="com.kimsang.mybatispractice.mapper.AddressMapper.findAddressById"/>
     </resultMap>
 
-    <update id="updateStudent" parameterType="Student">
+    <update id="updateStudent">
         UPDATE students
         <set>
-            <if test="name != null">name=#{name},</if>
-            <if test="email != null">email=#{email},</if>
+            <if test="student.name != null">name=#{student.name},</if>
+            <if test="student.email != null">email=#{student.email},</if>
         </set>
         WHERE student_id =#{studentId}
     </update>

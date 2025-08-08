@@ -51,14 +51,16 @@ public class StudentController {
       @PathVariable("studentId") Integer studentId,
       @RequestBody UpdateStudentRequestDto requestDto
   ) {
-    var student =
-        Student
-            .builder()
-            .studentId(studentId)
-            .name(requestDto.getName())
-            .email(requestDto.getEmail())
-            .build();
+    try {
+      studentMapper.findStudentById(studentId).orElseThrow(() -> new Exception("Not found"));
+      studentMapper.updateStudent(studentId, requestDto);
+    } catch (Exception ex) {
+      throw new RuntimeException(ex);
+    }
+  }
 
-    studentMapper.updateStudent(student);
+  @DeleteMapping("/{studentId}")
+  public void deleteStudent(@PathVariable("studentId") Integer studentId) {
+    studentMapper.deleteStudent(studentId);
   }
 }

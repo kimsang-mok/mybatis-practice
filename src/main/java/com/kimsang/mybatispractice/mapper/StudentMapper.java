@@ -1,6 +1,9 @@
 package com.kimsang.mybatispractice.mapper;
 
 import com.kimsang.mybatispractice.domain.Student;
+import com.kimsang.mybatispractice.dto.UpdateStudentRequestDto;
+import org.apache.ibatis.annotations.Delete;
+import org.apache.ibatis.annotations.Param;
 import org.apache.ibatis.annotations.ResultMap;
 import org.apache.ibatis.annotations.Select;
 
@@ -20,5 +23,10 @@ public interface StudentMapper {
 
   Optional<Student> selectStudentWithAddress(int id);
 
-  void updateStudent(Student student);
+  void updateStudent(@Param("studentId") Integer studentId, @Param("student") UpdateStudentRequestDto student);
+
+  @Delete("""
+          DELETE FROM students WHERE student_id = #{id}
+      """)
+  void deleteStudent(Integer id);
 }

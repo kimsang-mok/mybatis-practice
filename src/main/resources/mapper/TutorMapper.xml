@@ -42,13 +42,13 @@
 
     <!-- @formatter:off -->
     <sql id="TutorColumns">
-        t.tutor_id, t.name, email
+        t.tutor_id, t.name, t.email
     </sql>
     <sql id="AddressColumns">
-        a.address_id, street, city, state, zip_code, country
+        a.address_id, a.street, a.city, a.state, a.zip_code, a.country
     </sql>
     <sql id="CourseColumns">
-        c.course_id, c.name, description, start_date, end_date
+        c.course_id, c.name, c.description, c.start_date, c.end_date
     </sql>
     <sql id="FromTutorWithAddress">
         FROM tutors t

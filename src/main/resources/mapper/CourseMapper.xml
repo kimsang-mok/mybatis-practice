@@ -53,7 +53,18 @@
     </select>
 
     <select id="searchCoursesByTutors" parameterType="hashmap" resultMap="CourseResult">
-        SELECT * FROM courses
+        SELECT *
+        <include refid="searchCoursesByTutorsBase"/>
+        <include refid="com.kimsang.mybatispractice.mapper.CommonMapper.PaginationClause"/>
+    </select>
+
+    <select id="searchCoursesByTutorsCount" parameterType="hashmap" resultType="long">
+        SELECT COUNT(*)
+        <include refid="searchCoursesByTutorsBase"/>
+    </select>
+
+    <sql id="searchCoursesByTutorsBase">
+        FROM courses
         <if test="tutorIds != null">
             <where>
                 tutor_id IN
@@ -64,5 +75,5 @@
                 </foreach>
             </where>
         </if>
-    </select>
+    </sql>
 </mapper>
